@@ -1,13 +1,24 @@
 import { BookOpen, Heart, Plus, Settings } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { Logo } from '../components/Logo';
+import { useToast } from '../components/Toast';
+import { watchForUpdates } from '../lib/update-check';
 import { AddRecipeDialog } from '../features/recipes/AddRecipeDialog';
 import styles from './AppShell.module.css';
 
 export function AppShell() {
   const [adding, setAdding] = useState(false);
   const location = useLocation();
+  const toast = useToast();
+
+  // Offer (never force) a refresh when a new release goes live while the site is open: a reload could lose edits or timers.
+  useEffect(() => {
+    if (!import.meta.env.PROD) return;
+    return watchForUpdates(() =>
+      toast.show('A new version of Tater Cooks is available.', { tone: 'info', duration: 60_000, action: { label: 'Refresh', onClick: () => window.location.reload() } }),
+    );
+  }, [toast]);
   const navClass = ({ isActive }: { isActive: boolean }) => `${styles.navLink} ${isActive ? styles.active : ''}`;
   const mobileClass = ({ isActive }: { isActive: boolean }) => `${styles.mobileLink} ${isActive ? styles.mobileActive : ''}`;
 

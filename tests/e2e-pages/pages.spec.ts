@@ -46,3 +46,20 @@ test('browser-only build: samples, deep links, scaling, paste import and backup 
 
   expect(apiCalls, 'the static build must never call a server API').toEqual([]);
 });
+
+test('an outdated cached page reloads itself into the new release, once', async ({ page }) => {
+  let loads = 0;
+  page.on('load', () => loads++);
+  // Pretend the server now serves a newer build: the page's own index.html check sees a different entry script.
+  await page.route(/\/tater_cooks\/$/, async (route) => {
+    if (route.request().resourceType() !== 'fetch') return route.continue();
+    const res = await route.fetch();
+    const html = (await res.text()).replace(/assets\/index-[\w-]+\.js/, 'assets/index-NEWRELEASE.js');
+    await route.fulfill({ response: res, body: html });
+  });
+  await page.goto('./');
+  await expect.poll(() => loads).toBe(2); // reloaded once…
+  await page.waitForTimeout(1500);
+  expect(loads).toBe(2); // …and the loop guard stops it there, even though the "new" build never appears
+  await expect(page.getByRole('link', { name: /Tater Cooks/ })).toBeVisible();
+});
