@@ -1,0 +1,22 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--c-ink);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+.lg {
+  font-size: 40px;
+}
+.lg .mark {
+  width: 40px;
+  height: 40px;
+}
+.dot {
+  color: var(--c-terracotta);
+}

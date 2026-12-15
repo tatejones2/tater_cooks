@@ -1,0 +1,17 @@
+# Caddy terminates TLS and proxies to Mise on the same machine.
+# Replace cookbook.example.com with your domain. Caddy obtains certificates automatically.
+cookbook.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+# Alternative: let Caddy handle login (AUTH_MODE=proxy in Mise).
+# Generate a hash with: caddy hash-password
+# cookbook.example.com {
+# 	basicauth {
+# 		cook $2a$14$REPLACE_WITH_CADDY_HASH
+# 	}
+# 	reverse_proxy 127.0.0.1:3000 {
+# 		header_up Remote-User {http.auth.user.id}
+# 	}
+# }

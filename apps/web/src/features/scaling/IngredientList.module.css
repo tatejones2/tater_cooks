@@ -1,0 +1,117 @@
+.list {
+  display: grid;
+  gap: var(--s-2);
+}
+.group {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-terracotta);
+  margin-top: var(--s-4);
+  padding-bottom: var(--s-1);
+}
+.group:first-child {
+  margin-top: 0;
+}
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item + .item {
+  border-top: 1px solid var(--c-border);
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: 10px 0;
+  min-height: 44px;
+  cursor: default;
+}
+label.check {
+  cursor: pointer;
+}
+.box {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.5px solid var(--c-border-strong);
+  border-radius: 6px;
+  background: var(--c-surface);
+  color: transparent;
+  transition:
+    background-color var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease,
+    transform var(--t-fast) ease;
+}
+.box:focus-visible + .tick {
+  outline: 2px solid var(--c-olive);
+  outline-offset: 2px;
+}
+.box:checked + .tick {
+  background: var(--c-olive);
+  border-color: var(--c-olive);
+  color: var(--c-ivory);
+  transform: scale(1.05);
+}
+.bullet {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 10px 8px 0;
+  border-radius: 50%;
+  background: var(--c-mustard);
+}
+.text {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.amount {
+  font-weight: 700;
+  border-radius: 4px;
+}
+.flash {
+  animation: qty-flash 600ms ease-out;
+}
+@keyframes qty-flash {
+  0% {
+    background: var(--c-mustard-tint);
+    box-shadow: 0 0 0 3px var(--c-mustard-tint);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+.checked .text {
+  color: var(--c-muted);
+}
+.checked .amount {
+  font-weight: 600;
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--c-terracotta);
+  font-weight: 600;
+}
+.lg .check {
+  font-size: 19px;
+  padding: 12px 0;
+}

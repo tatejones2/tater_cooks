@@ -1,0 +1,86 @@
+/*
+ * Mise design tokens — mid-century modern cookbook.
+ * Measured contrast (WCAG 2.x relative luminance):
+ *   ink/bg 12.9:1 · muted/bg 5.2:1 · muted/surface-sunk 4.8:1 · ivory/olive 7.7:1 · ivory/olive-hover 9.8:1
+ *   terracotta/bg 4.6:1 · ivory/terracotta 5.1:1 · ink/mustard 6.8:1 · danger/surface 6.7:1
+ *   disabled ink/bg 4.8:1 · placeholder/surface 5.0:1 · border-strong/surface 3.4:1 (UI components ≥ 3:1)
+ * Mustard is decorative only and never carries text on light backgrounds.
+ */
+:root {
+  --c-bg: #f7f3e9;
+  --c-surface: #fffdf7;
+  --c-surface-sunk: #efe9db;
+  --c-ink: #252c23;
+  --c-muted: #62685c;
+  --c-olive: #48563c;
+  --c-olive-hover: #3a4630;
+  --c-olive-tint: #e6e8dc;
+  --c-terracotta: #b84b2d;
+  --c-terracotta-hover: #9c3e24;
+  --c-terracotta-tint: #f6e3da;
+  --c-mustard: #d6ac54;
+  --c-mustard-tint: #f5ead0;
+  --c-border: #dcd5c6;
+  --c-border-strong: #8f8a7c;
+  --c-ivory: #fffdf7;
+  --c-disabled-bg: #e7e1d3;
+  --c-disabled-ink: #5d6257;
+  --c-danger: #a3361b;
+  --c-success: #3f5a2f;
+
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* 8px spacing system */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --s-10: 80px;
+  --s-12: 96px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(37 44 35 / 0.06);
+  --shadow: 0 1px 2px rgb(37 44 35 / 0.05), 0 8px 24px -12px rgb(37 44 35 / 0.18);
+  --shadow-lg: 0 24px 64px -24px rgb(37 44 35 / 0.35);
+
+  --max-width: 1280px;
+  --gutter: 20px;
+  --header-h: 72px;
+  --mobile-nav-h: 64px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med: 200ms;
+  --t-slow: 400ms;
+
+  --focus-ring: 0 0 0 2px var(--c-bg), 0 0 0 4px var(--c-olive);
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --gutter: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+    --t-slow: 0ms;
+  }
+}

@@ -1,0 +1,27 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--s-5);
+  background:
+    radial-gradient(circle at 85% 12%, var(--c-mustard-tint) 0 120px, transparent 121px),
+    radial-gradient(circle at 10% 95%, var(--c-olive-tint) 0 220px, transparent 221px),
+    var(--c-bg);
+}
+.card {
+  display: grid;
+  gap: var(--s-5);
+  width: min(400px, 100%);
+  padding: var(--s-8) var(--s-6);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--c-muted);
+  margin-top: calc(-1 * var(--s-3));
+}

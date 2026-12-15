@@ -1,0 +1,83 @@
+.hero {
+  border-bottom: 1px solid var(--c-border);
+  overflow: hidden;
+}
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-6);
+  align-items: center;
+  padding-block: var(--s-7) var(--s-4);
+}
+.copy {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding-bottom: var(--s-4);
+}
+.title {
+  font-size: clamp(34px, 5.2vw, 64px);
+  font-weight: 450;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 0;
+}
+.title em {
+  font-style: italic;
+  color: var(--c-olive);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+}
+.sub {
+  font-size: 18px;
+  color: var(--c-muted);
+}
+.ctas {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-top: var(--s-2);
+}
+.art {
+  align-self: end;
+  max-width: 440px;
+  justify-self: end;
+  width: 100%;
+}
+.collection {
+  padding-top: var(--s-7);
+  padding-bottom: var(--s-10);
+}
+.favorites {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-7);
+  padding-bottom: var(--s-10);
+}
+
+@media (max-width: 959px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    padding-block: var(--s-6) var(--s-5);
+  }
+  .art {
+    display: none;
+  }
+}
+/* On phones keep the hero short so search and recipes come first. */
+@media (max-width: 759px) {
+  .heroInner {
+    padding-block: var(--s-5) var(--s-4);
+  }
+  .sub,
+  .ctas,
+  .br {
+    display: none;
+  }
+  .copy {
+    gap: var(--s-2);
+    padding-bottom: 0;
+  }
+  .collection {
+    padding-top: var(--s-5);
+  }
+}

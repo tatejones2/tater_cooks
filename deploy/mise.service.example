@@ -1,0 +1,25 @@
+# systemd unit for Mise. Install to /etc/systemd/system/mise.service, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mise
+[Unit]
+Description=Mise cookbook
+After=network.target
+
+[Service]
+Type=simple
+User=mise
+WorkingDirectory=/opt/mise
+EnvironmentFile=/opt/mise/.env
+Environment=NODE_ENV=production
+Environment=DATABASE_PATH=/var/lib/mise/mise.db
+ExecStart=/usr/bin/node apps/api/dist/server.js
+Restart=on-failure
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/mise
+StateDirectory=mise
+
+[Install]
+WantedBy=multi-user.target

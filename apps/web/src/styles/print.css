@@ -1,0 +1,53 @@
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  :root {
+    --c-bg: #fff;
+    --c-surface: #fff;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  .no-print,
+  header[data-app-header],
+  nav[data-mobile-nav],
+  [data-timer-tray],
+  [data-toasts],
+  .skip-link,
+  img,
+  svg[data-decorative],
+  button,
+  canvas {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+    word-break: break-all;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li {
+    break-inside: avoid;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+}
+.print-only {
+  display: none;
+}

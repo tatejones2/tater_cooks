@@ -1,0 +1,76 @@
+.region {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  gap: var(--s-2);
+  width: min(440px, calc(100vw - 2 * var(--s-4)));
+  pointer-events: none;
+}
+@media (max-width: 759px) {
+  .region {
+    bottom: calc(var(--mobile-nav-h) + var(--s-3) + env(safe-area-inset-bottom));
+  }
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4);
+  border-radius: var(--radius);
+  background: var(--c-ink);
+  color: var(--c-ivory);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  font-weight: 550;
+  animation: toast-in 220ms var(--ease-out) both;
+}
+.success svg:first-child {
+  color: #b9c8a4;
+}
+.info svg:first-child {
+  color: var(--c-mustard);
+}
+.error {
+  background: var(--c-danger);
+}
+.message {
+  flex: 1;
+}
+.action {
+  border: 0;
+  background: transparent;
+  color: var(--c-mustard);
+  font-weight: 700;
+  min-height: 36px;
+  padding: 0 var(--s-2);
+  border-radius: var(--radius-sm);
+}
+.error .action {
+  color: var(--c-ivory);
+  text-decoration: underline;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  opacity: 0.8;
+}
+.close:hover {
+  opacity: 1;
+  background: rgb(255 255 255 / 0.1);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

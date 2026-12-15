@@ -1,0 +1,21 @@
+.page {
+  max-width: 920px;
+  padding-top: var(--s-4);
+  padding-bottom: var(--s-8);
+}
+.header {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  margin-bottom: var(--s-6);
+}
+.back {
+  margin-left: -12px;
+  margin-bottom: var(--s-2);
+}
+.title {
+  font-size: clamp(34px, 4.5vw, 52px);
+  font-weight: 480;
+  font-variation-settings: 'opsz' 96;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,34 @@
+.wrap {
+  display: grid;
+  gap: var(--s-2);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: var(--s-3);
+  border-radius: var(--radius-sm);
+  background: var(--c-olive-tint);
+  font-weight: 600;
+  font-size: 14px;
+}
+.remove {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-sm);
+}
+.remove:hover {
+  background: rgb(37 44 35 / 0.08);
+}

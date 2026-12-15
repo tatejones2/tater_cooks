@@ -1,0 +1,24 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--s-3);
+  padding: var(--s-9) var(--s-4);
+  border: 1px dashed var(--c-border-strong);
+  border-radius: var(--radius-lg);
+}
+.title {
+  font-size: 26px;
+  margin-top: var(--s-2);
+}
+.body {
+  color: var(--c-muted);
+  max-width: 44ch;
+}
+.action {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--s-2);
+}

@@ -1,0 +1,107 @@
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-surface-sunk);
+}
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .image {
+    transform: scale(1.035);
+  }
+}
+.fav {
+  position: absolute;
+  z-index: 2;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 253 247 / 0.94);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 160ms var(--ease-out),
+    color 160ms ease;
+}
+.fav:hover {
+  transform: scale(1.06);
+}
+.fav:active {
+  transform: scale(0.94);
+}
+.favOn {
+  color: var(--c-terracotta);
+}
+.favOn svg {
+  animation: pop 180ms var(--ease-out);
+}
+.body {
+  padding-top: var(--s-3);
+  min-width: 0;
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 36px;
+}
+.more {
+  position: relative;
+  z-index: 2;
+  margin-right: -8px;
+}
+.title {
+  font-size: 22px;
+  line-height: 1.2;
+  font-variation-settings: 'opsz' 36;
+  overflow-wrap: anywhere;
+}
+.link {
+  text-decoration: none;
+}
+/* Whole card is clickable via the title link; buttons sit above it. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+}
+.link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--c-terracotta);
+}
+.link:focus-visible {
+  outline: none;
+}
+.link:focus-visible::after {
+  outline: 2px solid var(--c-olive);
+  outline-offset: 4px;
+}
+.meta {
+  margin-top: var(--s-1);
+  color: var(--c-muted);
+  font-size: 14px;
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
