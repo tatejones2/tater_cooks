@@ -25,7 +25,7 @@ export function useDebouncedValue<T>(value: T, delay: number): T {
 
 export function useDocumentTitle(title: string | null | undefined) {
   useEffect(() => {
-    document.title = title ? `${title} · Mise` : 'Mise · Your cookbook';
+    document.title = title ? `${title} · Tater Cooks` : 'Tater Cooks · Your cookbook';
   }, [title]);
 }
 

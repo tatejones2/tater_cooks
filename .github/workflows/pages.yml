@@ -1,4 +1,4 @@
-# Builds the browser-only version of Mise and publishes it to GitHub Pages.
+# Builds the browser-only version of Tater Cooks and publishes it to GitHub Pages.
 # Recipes on the hosted site live in each visitor's own browser (IndexedDB); there is no server and no shared data.
 name: Deploy to GitHub Pages
 

@@ -47,7 +47,7 @@ export function SettingsPage({ authMode, onSignedOut }: { authMode: 'password' |
     try {
       data = JSON.parse(await file.text());
     } catch {
-      setRestoreError('That file isn’t valid JSON. Choose a backup downloaded from Mise.');
+      setRestoreError('That file isn’t valid JSON. Choose a backup downloaded from Tater Cooks.');
       return;
     }
     setBusy(true);
@@ -68,7 +68,7 @@ export function SettingsPage({ authMode, onSignedOut }: { authMode: 'password' |
       const href = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = href;
-      a.download = `mise-cookbook-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `tater-cooks-backup-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.append(a);
       a.click();
       a.remove();
@@ -122,7 +122,7 @@ export function SettingsPage({ authMode, onSignedOut }: { authMode: 'password' |
         {BROWSER_STORAGE ? (
           <p className="notice" role="note">
             <span>
-              <strong>Your recipes are stored only in this browser, on this device.</strong> They aren’t uploaded anywhere, and nobody else who visits this site can see them. Clearing site data — or the browser’s own storage cleanup — would erase them, so download a backup regularly. A backup file also moves your cookbook to another device or to your own Mise server.
+              <strong>Your recipes are stored only in this browser, on this device.</strong> They aren’t uploaded anywhere, and nobody else who visits this site can see them. Clearing site data — or the browser’s own storage cleanup — would erase them, so download a backup regularly. A backup file also moves your cookbook to another device or to your own Tater Cooks server.
             </span>
           </p>
         ) : (
@@ -221,7 +221,7 @@ export function SettingsPage({ authMode, onSignedOut }: { authMode: 'password' |
       )}
 
       <p className={`hint ${styles.about}`}>
-        {BRAND.name} · a private cookbook running on your own server. Recipes imported from websites are for your personal use; the original source stays linked.
+        {BRAND.name} · {BROWSER_STORAGE ? 'a private cookbook kept in this browser' : 'a private cookbook running on your own server'}. Recipes imported from websites are for your personal use; the original source stays linked.
       </p>
 
       <ConfirmDialog

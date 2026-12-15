@@ -58,10 +58,10 @@ export class BackupError extends Error {
   }
 }
 
-/** Validate a backup file. Throws BackupError if it isn't a Mise backup at all; per-recipe problems are reported in `invalid`. */
+/** Validate a backup file. Throws BackupError if it isn't a Tater Cooks backup at all; per-recipe problems are reported in `invalid`. */
 export function validateBackup(data: unknown): { recipes: Recipe[]; invalid: RestorePreview['invalid']; total: number } {
   const parsed = BackupSchema.safeParse(data);
-  if (!parsed.success) throw new BackupError('This file isn’t a Mise cookbook backup (or is from an unsupported version).');
+  if (!parsed.success) throw new BackupError('This file isn’t a Tater Cooks backup (or is from an unsupported version).');
   const recipes: Recipe[] = [];
   const invalid: RestorePreview['invalid'] = [];
   const seen = new Set<string>();

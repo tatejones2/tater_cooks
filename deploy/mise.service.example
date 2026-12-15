@@ -1,7 +1,7 @@
-# systemd unit for Mise. Install to /etc/systemd/system/mise.service, then:
+# systemd unit for Tater Cooks. Install to /etc/systemd/system/mise.service, then:
 #   sudo systemctl daemon-reload && sudo systemctl enable --now mise
 [Unit]
-Description=Mise cookbook
+Description=Tater Cooks recipe server
 After=network.target
 
 [Service]

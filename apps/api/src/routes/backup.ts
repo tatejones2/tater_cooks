@@ -12,7 +12,7 @@ const RestoreQuery = z.object({
 export async function backupRoutes(app: FastifyInstance, { db, repo }: { db: Db; repo: RecipeRepository }) {
   app.get('/api/export', async (_req, reply) => {
     const date = new Date().toISOString().slice(0, 10);
-    reply.header('content-disposition', `attachment; filename="mise-cookbook-${date}.json"`);
+    reply.header('content-disposition', `attachment; filename="tater-cooks-backup-${date}.json"`);
     reply.header('cache-control', 'no-store');
     return exportCookbook(repo);
   });

@@ -1,16 +1,16 @@
-# Mise — a personal digital cookbook
+# Tater Cooks — a personal digital cookbook
 
-Mise is a self-hosted recipe collection with a mid-century modern design. It imports recipes from web pages or from text you paste in from an AI chat. You review every imported recipe before it is saved. Ingredient amounts scale exactly, using fractions. There is a hands-free cooking mode with timers.
+Tater Cooks is a self-hosted recipe collection with a mid-century modern design. It imports recipes from web pages or from text you paste in from an AI chat. You review every imported recipe before it is saved. Ingredient amounts scale exactly, using fractions. There is a hands-free cooking mode with timers.
 
 - **Stack:** React 19 + Vite + TypeScript + React Router on the web side; Node + Fastify + SQLite (`node:sqlite`) on the server side.
 - **Shared package:** the quantity parser and scaler live in a shared package, used by both the browser and the server.
-- **Users:** one person (or one household) behind a password. Mise is not meant to be a public website.
+- **Users:** one person (or one household) behind a password. Tater Cooks is not meant to be a public website.
 
 ---
 
 ## Requirements
 
-- Node.js **22.13 or newer**. Version 24 LTS is recommended, and `.nvmrc` is included. Mise uses the built-in `node:sqlite` module, so there is no native build step.
+- Node.js **22.13 or newer**. Version 24 LTS is recommended, and `.nvmrc` is included. Tater Cooks uses the built-in `node:sqlite` module, so there is no native build step.
 - npm 10 or newer.
 - Optional: Playwright's Chromium, for the end-to-end tests (`npx playwright install chromium`).
 
@@ -62,12 +62,12 @@ Useful commands:
 
 ## GitHub Pages (browser-only version)
 
-GitHub Pages can only serve static files, so it can't run the Mise server. The workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes a **browser-only build** instead. Every push to `main` triggers it; it runs typecheck, lint and unit tests, then publishes.
+GitHub Pages can only serve static files, so it can't run the Tater Cooks server. The workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes a **browser-only build** instead. Every push to `main` triggers it; it runs typecheck, lint and unit tests, then publishes.
 
 - **Storage:** each visitor's recipes are kept in *their own browser* (IndexedDB). Nothing is uploaded, there is no shared data, and one visitor can never see another's recipes. That's why this build needs no login.
 - **What works:**
   - Everything except importing from a link: pasted-text import, editing, scaling, cooking mode and print.
-  - Backup download and restore. The backup file uses the same format as the server, so it can move a cookbook to a self-hosted Mise later.
+  - Backup download and restore. The backup file uses the same format as the server, so it can move a cookbook to a self-hosted Tater Cooks later.
   - An "Add sample recipes" button on the empty cookbook.
 - **What doesn't:**
   - Link import (it needs the server's safe fetcher); the Import page explains this and offers paste instead.
@@ -100,7 +100,7 @@ Every setting is listed in [`.env.example`](.env.example), which contains placeh
 ## Data, backups and migrations
 
 - **Storage:** a single SQLite file in WAL mode (`DATABASE_PATH`). Ingredients, steps and tags are stored as validated JSON columns.
-- **Migrations:** these run automatically at startup, inside a transaction, and are tracked in `schema_migrations`. They only add changes; Mise never drops or overwrites an existing database. Migrations live in `apps/api/src/db/migrations/index.ts`. To change the schema, append a new `{ version, up }` entry and never edit an old one.
+- **Migrations:** these run automatically at startup, inside a transaction, and are tracked in `schema_migrations`. They only add changes; Tater Cooks never drops or overwrites an existing database. Migrations live in `apps/api/src/db/migrations/index.ts`. To change the schema, append a new `{ version, up }` entry and never edit an old one.
 - **File backup (recommended before upgrading):** this takes a consistent snapshot while the server is running.
   ```bash
   npm run db:backup                                      # writes data/backups/mise-YYYY-MM-DD-HH-MM.db
@@ -158,7 +158,7 @@ Every setting is listed in [`.env.example`](.env.example), which contains placeh
   - The DNS answer is checked *when the connection is made*. Private, loopback, link-local, CGNAT, multicast and IPv4-mapped addresses are refused, which also defeats DNS rebinding.
   - Every redirect is checked again; a maximum of 5 redirects is followed.
   - Timeouts, a cap on the decompressed size, an HTML content-type check, `robots.txt`, a limit of 3 concurrent imports, and a rate limit of 30 imports per minute.
-  - Mise never bypasses paywalls, logins, CAPTCHAs or anti-bot pages.
+  - Tater Cooks never bypasses paywalls, logins, CAPTCHAs or anti-bot pages.
 - **Response headers:** a strict CSP, `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, and `frame-ancestors 'none'`. Remote recipe images are loaded with `referrerpolicy="no-referrer"`.
 - **Logs** record the method, path and status only, never request bodies, recipe text or credentials.
 
@@ -185,9 +185,9 @@ deploy            Caddy and systemd examples
 
 - **No unit conversion:** there is no metric ↔ US conversion and no "1½ tsp → ½ tbsp" simplification. Amounts stay in the units the recipe used.
 - **robots.txt:** if a site's `robots.txt` can't be reached (timeout or 5xx), the import is allowed. A 4xx response also counts as "no rules".
-- **Blocked sites:** some sites (for example simplyrecipes.com when tested) send bots a 403. Mise reports this and suggests pasting the text instead.
+- **Blocked sites:** some sites (for example simplyrecipes.com when tested) send bots a 403. Tater Cooks reports this and suggests pasting the text instead.
 - **The DOM fallback is heuristic:** it always shows a warning, and the result needs a careful review.
-- **`node:sqlite` is still flagged experimental** in Node 22–25 and prints a one-time warning at startup. The API surface Mise uses is small and has been stable.
+- **`node:sqlite` is still flagged experimental** in Node 22–25 and prints a one-time warning at startup. The API surface Tater Cooks uses is small and has been stable.
 - **Large script chunks:** the main JS chunk is about 230 kB gzipped. The three.js chunk (about 245 kB gzipped) is fetched only on desktop browsers with WebGL that haven't asked for reduced motion; it isn't preloaded anywhere else.
-- **`npm audit` warning:** it reports a moderate advisory in `css-what`, which comes in through cheerio. It applies only to selectors taken from untrusted input; Mise only uses fixed selectors.
+- **`npm audit` warning:** it reports a moderate advisory in `css-what`, which comes in through cheerio. It applies only to selectors taken from untrusted input; Tater Cooks only uses fixed selectors.
 - **Single user:** there is one cookbook and one login, with no per-user data separation.

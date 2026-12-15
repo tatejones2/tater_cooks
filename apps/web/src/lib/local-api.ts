@@ -187,7 +187,7 @@ export const localApi: Api = {
     throw new ApiError(
       501,
       'url_import_unavailable',
-      'Importing from a link needs the Mise server, and this copy runs entirely in your browser. Open the recipe page, copy the recipe, and paste it here instead.',
+      'Importing from a link needs the Tater Cooks server, and this copy runs entirely in your browser. Open the recipe page, copy the recipe, and paste it here instead.',
     );
   },
 

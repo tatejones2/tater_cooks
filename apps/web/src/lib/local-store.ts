@@ -19,7 +19,7 @@ function open(): Promise<IDBDatabase> {
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error('Couldn’t open browser storage.'));
-    req.onblocked = () => reject(new Error('Browser storage is busy in another tab. Close other Mise tabs and try again.'));
+    req.onblocked = () => reject(new Error('Browser storage is busy in another tab. Close other Tater Cooks tabs and try again.'));
   });
   dbPromise.catch(() => (dbPromise = null));
   return dbPromise;

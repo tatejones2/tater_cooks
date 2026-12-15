@@ -1,6 +1,6 @@
 /**
  * Build-time switch. `VITE_MISE_STORAGE=browser` produces a static build (e.g. for GitHub Pages) that keeps every
- * recipe in this browser's IndexedDB instead of talking to the Mise server. Nothing is shared between visitors.
+ * recipe in this browser's IndexedDB instead of talking to the Tater Cooks server. Nothing is shared between visitors.
  */
 export const BROWSER_STORAGE = import.meta.env.VITE_MISE_STORAGE === 'browser';
 

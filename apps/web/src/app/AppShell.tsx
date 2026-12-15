@@ -18,7 +18,7 @@ export function AppShell() {
       </a>
       <header className={styles.header} data-app-header>
         <div className={`container ${styles.headerInner}`}>
-          <Link to="/" className={styles.brand} aria-label="Mise, go to my cookbook">
+          <Link to="/" className={styles.brand} aria-label="Tater Cooks, go to my cookbook">
             <Logo />
           </Link>
           <nav className={styles.nav} aria-label="Main">

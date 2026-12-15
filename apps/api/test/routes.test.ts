@@ -163,7 +163,7 @@ describe('recipes API', () => {
 
   it('exports and restores, failing safely on invalid backups', async () => {
     const exported = await app.inject({ method: 'GET', url: '/api/export' });
-    expect(exported.headers['content-disposition']).toMatch(/attachment; filename="mise-cookbook-/);
+    expect(exported.headers['content-disposition']).toMatch(/attachment; filename="tater-cooks-backup-/);
     const backup = exported.json();
     expect(backup).toMatchObject({ format: 'mise-cookbook', version: 1 });
     const count = backup.recipes.length;

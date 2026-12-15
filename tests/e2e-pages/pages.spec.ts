@@ -30,7 +30,7 @@ test('browser-only build: samples, deep links, scaling, paste import and backup 
   // Import opens on the paste tab; the link tab explains why it isn't available here.
   await page.goto('import');
   await page.getByRole('tab', { name: /link/i }).click();
-  await expect(page.getByText('Link import needs the Mise server.')).toBeVisible();
+  await expect(page.getByText('Link import needs the Tater Cooks server.')).toBeVisible();
   await page.getByRole('button', { name: 'Paste recipe text instead' }).click();
   await page.getByLabel('Recipe text', { exact: true }).fill(chatgpt);
   await page.getByRole('button', { name: 'Read recipe' }).click();

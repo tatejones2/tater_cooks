@@ -132,7 +132,7 @@ export function ImportPage() {
           <section id="panel-url" role="tabpanel" aria-labelledby="tab-url" className={styles.panel}>
             <div className="notice" role="note">
               <div>
-                <strong>Link import needs the Mise server.</strong> This copy of Mise runs entirely in your browser, so it can’t fetch other websites. Open the recipe page, copy the recipe, and paste it instead — or run Mise on your own computer to import links directly.
+                <strong>Link import needs the Tater Cooks server.</strong> This copy of Tater Cooks runs entirely in your browser, so it can’t fetch other websites. Open the recipe page, copy the recipe, and paste it instead — or run Tater Cooks on your own computer to import links directly.
               </div>
             </div>
             <div>

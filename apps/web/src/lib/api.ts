@@ -73,5 +73,5 @@ const serverApi = {
 
 export type Api = typeof serverApi;
 
-/** The app talks to the Mise server, or (in the static GitHub Pages build) to IndexedDB in this browser. */
+/** The app talks to the Tater Cooks server, or (in the static GitHub Pages build) to IndexedDB in this browser. */
 export const api: Api = BROWSER_STORAGE ? localApi : serverApi;
